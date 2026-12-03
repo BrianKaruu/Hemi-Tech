@@ -1,98 +1,108 @@
-import Link from 'next/link';
-import { Icon, UiIcon, CHECK } from '@/components/Icon';
-import { VALUES, TEAM, PROCESS } from '@/lib/data';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ProcessList } from "@/components/ProcessList";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { siteConfig } from "@/config/site";
 
-const STORY_STATS = [{ v: '2019', l: 'Founded in Berlin' }, { v: '340+', l: 'Projects delivered' }, { v: '12', l: 'People on the team' }, { v: '96%', l: 'Stay with us' }];
+const { about } = siteConfig;
+
+export const metadata: Metadata = {
+  title: about.seo.title,
+  description: about.seo.description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: about.seo.title, description: about.seo.description, url: "/about" },
+};
 
 export default function AboutPage() {
   return (
     <main>
-      <section data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '66px 24px 12px' }}>
-        <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.04em', color: 'var(--accent)', marginBottom: 14 }}>ABOUT HEMI</div>
-        <h1 data-h1 style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 48, lineHeight: 1.08, letterSpacing: '-.02em', margin: '0 0 18px', maxWidth: 780 }}>We make technology simple and affordable for local business.</h1>
-        <p style={{ fontSize: 18, color: 'var(--soft)', lineHeight: 1.6, maxWidth: 640, margin: 0 }}>Hemi Technologies started with a simple belief: every business deserves a great digital presence — not just the ones with big budgets and in-house developers.</p>
+      <section className="relative isolate overflow-hidden py-24 md:py-36">
+        <div className="hero-grid absolute inset-0 -z-20" aria-hidden="true" />
+        <div
+          className="absolute top-0 right-[-12%] -z-10 size-96 rounded-full bg-primary/12 blur-[110px]"
+          aria-hidden="true"
+        />
+        <div className="container-hemi">
+          <p className="font-mono text-xs font-medium tracking-wide text-primary">{about.hero.eyebrow}</p>
+          <h1 className="mt-6 max-w-4xl text-5xl leading-[1.04] text-foreground sm:text-6xl md:text-7xl">
+            {about.hero.headline}
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            {about.hero.intro}
+          </p>
+        </div>
       </section>
 
-      <section data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '46px 24px' }}>
-        <div data-stack style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 48, alignItems: 'center' }}>
-          <div>
-            <h2 style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 30, margin: '0 0 18px' }}>Our story</h2>
-            <p style={{ fontSize: 16, color: 'var(--soft)', lineHeight: 1.7, margin: '0 0 16px' }}>We kept meeting brilliant local business owners — bakers, dentists, mechanics, yoga teachers — held back by clunky websites, no Google presence, and hours lost to manual admin. The tools existed, but they were confusing and overpriced for a small shop.</p>
-            <p style={{ fontSize: 16, color: 'var(--soft)', lineHeight: 1.7, margin: 0 }}>So we built Hemi: a Berlin-based partner that handles the technology end-to-end and explains every decision in plain language. Today we&apos;ve helped hundreds of businesses go digital — and we measure our success by theirs.</p>
+      <section className="border-y border-border/70 bg-secondary/30 py-20 md:py-28">
+        <div className="container-hemi grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs font-medium tracking-wide text-primary">{about.mission.eyebrow}</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-            {STORY_STATS.map(s => (
-              <div key={s.l} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24 }}>
-                <div style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 32 }}>{s.v}</div>
-                <div style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 4 }}>{s.l}</div>
-              </div>
+          <div className="lg:col-span-8">
+            <Reveal>
+              <h2 className="max-w-3xl text-3xl leading-tight text-foreground sm:text-4xl md:text-5xl">
+                {about.mission.title}
+              </h2>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                {about.mission.description}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-32">
+        <div className="container-hemi">
+          <Reveal>
+            <SectionHeading eyebrow={about.values.eyebrow} title={about.values.title} />
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16">
+            {about.values.items.map((value, index) => (
+              <Reveal key={value.title} delayMs={(index % 2) * 70} className="h-full">
+                <article className="h-full rounded-2xl border border-border/80 bg-card p-6 sm:p-8">
+                  <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-5 text-2xl text-foreground">{value.title}</h3>
+                  <p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">
+                    {value.description}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '30px 24px' }}>
-        <div data-stack style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
-          <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 18, padding: 34 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.04em', color: 'var(--accent)', marginBottom: 12 }}>OUR MISSION</div>
-            <p style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 600, fontSize: 22, lineHeight: 1.4, margin: 0, color: 'var(--ink)' }}>To give every small and medium business the digital tools of a big company — made simple, affordable and genuinely useful.</p>
-          </div>
-          <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 18, padding: 34 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.04em', color: 'var(--accent)', marginBottom: 12 }}>OUR VISION</div>
-            <p style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 600, fontSize: 22, lineHeight: 1.4, margin: 0, color: 'var(--ink)' }}>A world where going digital is the easy part of running a business — not the scary, expensive one.</p>
-          </div>
+      <section className="border-t border-border/70 bg-secondary/30 py-24 md:py-32">
+        <div className="container-hemi">
+          <Reveal>
+            <SectionHeading {...about.process} />
+          </Reveal>
+          <ProcessList steps={siteConfig.process} />
         </div>
       </section>
 
-      <section data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '50px 24px' }}>
-        <h2 style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 30, textAlign: 'center', margin: '0 0 38px' }}>What we value</h2>
-        <div data-stack-2 style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>
-          {VALUES.map(v => (
-            <div key={v.t} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24 }}>
-              <div style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 600, fontSize: 17, marginBottom: 8 }}>{v.t}</div>
-              <div style={{ fontSize: 14, color: 'var(--soft)', lineHeight: 1.55 }}>{v.d}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ background: 'var(--bg2)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
-        <div data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '60px 24px' }}>
-          <h2 style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 30, textAlign: 'center', margin: '0 0 10px' }}>Meet the team</h2>
-          <p style={{ textAlign: 'center', color: 'var(--soft)', fontSize: 16, margin: '0 0 40px' }}>Real people in Berlin who&apos;ll know your name and your business.</p>
-          <div data-stack-2 style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>
-            {TEAM.map(m => (
-              <div key={m.name} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 26, textAlign: 'center' }}>
-                <span style={{ width: 72, height: 72, borderRadius: '50%', background: m.bg, color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 24, marginBottom: 14 }}>{m.i}</span>
-                <div style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 600, fontSize: 17 }}>{m.name}</div>
-                <div style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 4 }}>{m.role}</div>
+      <section className="bg-surface-dark py-24 text-surface-dark-foreground md:py-32">
+        <div className="container-hemi">
+          <Reveal>
+            <p className="font-mono text-xs font-medium tracking-wide text-primary">{about.cta.eyebrow}</p>
+            <div className="mt-5 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+              <div>
+                <h2 className="max-w-3xl text-4xl leading-[1.06] sm:text-5xl md:text-6xl">{about.cta.headline}</h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-surface-dark-muted">
+                  {about.cta.description}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section data-pad style={{ maxWidth: 1100, margin: '0 auto', padding: '60px 24px' }}>
-        <div data-stack style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }}>
-          <div>
-            <h2 style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 30, margin: '0 0 22px' }}>Why businesses choose Hemi</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {[['One partner, not five', 'Design, build, marketing and maintenance under one roof — no agency juggling.'],['Fixed, fair pricing','Clear quotes before we start. You always know what you\'re paying.'],['You own everything','Your domain, your site, your data. No lock-in, ever.'],['We speak human','No jargon. We explain what we\'re doing and why, every step.']].map(([t, d]) => (
-                <div key={t} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                  <span style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 1 }}><UiIcon d={CHECK} size={20} sw={2.4} /></span>
-                  <div><div style={{ fontWeight: 600, fontSize: 16 }}>{t}</div><div style={{ fontSize: 14.5, color: 'var(--soft)', lineHeight: 1.5 }}>{d}</div></div>
-                </div>
-              ))}
+              <Link
+                href="/#contact"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {about.cta.button}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
-          </div>
-          <div style={{ background: 'var(--ink)', borderRadius: 20, padding: 42, color: '#fff', position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', inset: 0, background: 'var(--grad)', opacity: .18 }} />
-            <div style={{ position: 'relative' }}>
-              <div style={{ fontFamily: 'var(--font-grotesk)', fontWeight: 700, fontSize: 24, marginBottom: 12 }}>Let&apos;s talk about your business</div>
-              <p style={{ color: 'rgba(255,255,255,.78)', fontSize: 15.5, lineHeight: 1.6, margin: '0 0 24px' }}>Book a free consultation. No sales pressure — just honest advice on your best next step.</p>
-              <Link href="/contact" style={{ display: 'inline-block', padding: '14px 24px', borderRadius: 11, border: 0, background: '#fff', color: 'var(--ink)', fontWeight: 700, fontSize: 15, textDecoration: 'none' }}>Book free consultation</Link>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>
