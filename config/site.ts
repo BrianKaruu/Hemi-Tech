@@ -135,8 +135,8 @@ export const siteConfig = {
     shortName: "Hemi",
     fullName: "Hemi Technologies",
     location: "Berlin",
-    email: "hello@hemi.tech",
-    siteUrl: "https://hemi-tech.vercel.app",
+    email: "hello@hemitechnologies.de",
+    siteUrl: "https://www.hemitechnologies.de",
     copyrightYear: 2026,
   },
   seo: {
